@@ -1,0 +1,167 @@
+:root {
+  --cnb-navy: #1e3a8a;
+  --cnb-navy-dark: #172554;
+  --cnb-student: #1d4ed8;
+  --cnb-student-soft: #eff6ff;
+  --cnb-teacher: #0f766e;
+  --cnb-teacher-soft: #f0fdfa;
+  --cnb-surface: #ffffff;
+  --cnb-bg: #f8fafc;
+  --cnb-border: #e2e8f0;
+  --cnb-muted: #64748b;
+}
+
+body {
+  background-color: var(--cnb-bg);
+  color: #1e293b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+}
+
+.navbar-brand-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cnb-navy);
+}
+
+.hero-banner {
+  background-color: var(--cnb-surface);
+  border-bottom: 1px solid var(--cnb-border);
+}
+
+.portal-card {
+  background-color: var(--cnb-surface);
+  border: 1px solid var(--cnb-border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portal-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.portal-card-student {
+  border-top: 4px solid var(--cnb-student);
+}
+
+.portal-card-teacher {
+  border-top: 4px solid var(--cnb-teacher);
+}
+
+.portal-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.portal-icon-student {
+  background-color: var(--cnb-student-soft);
+  color: var(--cnb-student);
+}
+
+.portal-icon-teacher {
+  background-color: var(--cnb-teacher-soft);
+  color: var(--cnb-teacher);
+}
+
+.notice-card {
+  background-color: var(--cnb-surface);
+  border: 1px solid var(--cnb-border);
+  border-radius: 0.65rem;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.notice-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.notice-card-pinned {
+  border-left: 4px solid #d97706;
+  background-color: #fffdf7;
+}
+
+.notice-description-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #475569;
+}
+
+.notice-description-full {
+  white-space: pre-line;
+  color: #334155;
+  line-height: 1.75;
+}
+
+.portal-header-student {
+  background-color: var(--cnb-student-soft);
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.portal-header-teacher {
+  background-color: var(--cnb-teacher-soft);
+  border-bottom: 1px solid #99f6e4;
+}
+
+.admin-sidebar {
+  background-color: var(--cnb-surface);
+  border: 1px solid var(--cnb-border);
+  border-radius: 0.75rem;
+}
+
+.admin-sidebar .nav-link {
+  color: #334155;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  font-weight: 500;
+}
+
+.admin-sidebar .nav-link:hover {
+  background-color: #f1f5f9;
+  color: var(--cnb-navy);
+}
+
+.admin-sidebar .nav-link.active {
+  background-color: var(--cnb-navy);
+  color: #ffffff;
+}
+
+.stat-card {
+  background-color: var(--cnb-surface);
+  border: 1px solid var(--cnb-border);
+  border-radius: 0.75rem;
+}
+
+.file-dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 0.75rem;
+  background-color: #f8fafc;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.file-dropzone:hover {
+  border-color: var(--cnb-navy);
+  background-color: #f1f5f9;
+}
+
+.site-footer {
+  background-color: var(--cnb-surface);
+  border-top: 1px solid var(--cnb-border);
+}
