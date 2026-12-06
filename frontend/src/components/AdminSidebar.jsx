@@ -36,11 +36,11 @@ export default function AdminSidebar() {
         <hr className="my-2" />
         <NavLink className="nav-link" to="/student">
           <i className="bi bi-mortarboard me-2"></i>
-          View Student Portal
+          View MCA Student Portal
         </NavLink>
         <NavLink className="nav-link" to="/teacher">
           <i className="bi bi-person-workspace me-2"></i>
-          View Teacher Portal
+          View MCA Faculty Portal
         </NavLink>
         <button
           type="button"

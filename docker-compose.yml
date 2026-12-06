@@ -22,6 +22,7 @@ services:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: ${TZ:-Asia/Kolkata}
 
     # Map Ubuntu port 3307 to MySQL container port 3306.
     # This avoids conflicting with the existing Ubuntu MySQL.
@@ -61,8 +62,10 @@ services:
     # Backend configuration from the root .env file.
     environment:
       PORT: ${PORT:-5000}
-      NODE_ENV: ${NODE_ENV:-production}
-      CLIENT_URL: ${CLIENT_URL:-http://localhost:8080}
+      NODE_ENV: production
+      CLIENT_URL: ${DOCKER_CLIENT_URL:-http://localhost:8080}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+      TZ: ${TZ:-Asia/Kolkata}
 
       # Connect to the MySQL Compose service.
       DB_HOST: mysql
@@ -82,7 +85,15 @@ services:
       # Initial admin account configuration.
       SEED_ADMIN_USERNAME: ${SEED_ADMIN_USERNAME}
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL}
+      SEED_ADMIN_EMAIL1: ${SEED_ADMIN_EMAIL1:-}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD}
+
+    # Expose 'backend-service' network alias so frontend/nginx.conf works
+    # identically in both Docker Compose and Kubernetes.
+    networks:
+      default:
+        aliases:
+          - backend-service
 
     # Document the internal backend port.
     expose:

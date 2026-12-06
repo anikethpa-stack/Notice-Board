@@ -27,7 +27,7 @@ export default function NoticeForm({
     initialValues?.audience || 'Everyone'
   );
   const [department, setDepartment] = useState(
-    initialValues?.department || 'College-Wide'
+    initialValues?.department || NOTICE_DEPARTMENTS[0]
   );
   const [publishDate, setPublishDate] = useState(
     initialValues?.publish_date || today
@@ -175,7 +175,7 @@ export default function NoticeForm({
 
         <div className="col-md-4">
           <label htmlFor="noticeDepartment" className="form-label fw-semibold">
-            Department <span className="text-danger">*</span>
+            MCA Track / Scope <span className="text-danger">*</span>
           </label>
           <select
             id="noticeDepartment"
@@ -183,6 +183,9 @@ export default function NoticeForm({
             value={department}
             onChange={(e) => setDepartment(e.target.value)}
           >
+            {!NOTICE_DEPARTMENTS.includes(department) && (
+              <option value={department}>{department}</option>
+            )}
             {NOTICE_DEPARTMENTS.map((dept) => (
               <option key={dept} value={dept}>
                 {dept}

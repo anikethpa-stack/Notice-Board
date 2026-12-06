@@ -7,12 +7,12 @@ export default function DepartmentFilter({ value, onChange }) {
       className="form-select"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      aria-label="Filter by department"
+      aria-label="Filter by MCA batch or track"
     >
-      <option value="All">All Departments (Show All)</option>
+      <option value="All">All MCA Batches &amp; Tracks</option>
       {NOTICE_DEPARTMENTS.map((dept) => (
         <option key={dept} value={dept}>
-          {dept === 'College-Wide' ? 'College-Wide Only' : dept}
+          {dept}
         </option>
       ))}
     </select>

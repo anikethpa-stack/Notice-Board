@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AdminSidebar from '../components/AdminSidebar';
 import CategoryFilter from '../components/CategoryFilter';
+import DepartmentFilter from '../components/DepartmentFilter';
 import Pagination from '../components/Pagination';
 import SearchBar from '../components/SearchBar';
 import {
@@ -36,6 +37,7 @@ export default function AdminDashboard() {
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 });
   const [statusFilter, setStatusFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('All');
+  const [departmentFilter, setDepartmentFilter] = useState('All');
   const [audienceFilter, setAudienceFilter] = useState('All');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -55,6 +57,7 @@ export default function AdminDashboard() {
         fetchAdminNotices({
           status: statusFilter,
           category: categoryFilter !== 'All' ? categoryFilter : undefined,
+          department: departmentFilter !== 'All' ? departmentFilter : undefined,
           audience: audienceFilter !== 'All' ? audienceFilter : undefined,
           search: search.trim() || undefined,
           page,
@@ -69,7 +72,7 @@ export default function AdminDashboard() {
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, categoryFilter, audienceFilter, search, page]);
+  }, [statusFilter, categoryFilter, departmentFilter, audienceFilter, search, page]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -167,10 +170,10 @@ export default function AdminDashboard() {
         <div className="col-lg-9">
           <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <div>
-              <h1 className="h3 fw-bold mb-1">Admin Dashboard</h1>
+              <h1 className="h3 fw-bold mb-1">RVCE MCA Admin Dashboard</h1>
               <p className="text-muted small mb-0">
-                Manage college notices, attachments, visibility schedules, and
-                pinned announcements.
+                Manage Department of MCA notices, attachments, visibility
+                schedules, and pinned announcements.
               </p>
             </div>
             <Link to="/admin/notices/create" className="btn btn-primary">
@@ -227,17 +230,17 @@ export default function AdminDashboard() {
           {/* Filters */}
           <div className="bg-white border rounded-3 p-3 mb-3">
             <div className="row g-2">
-              <div className="col-md-5">
+              <div className="col-12 col-xl-4">
                 <SearchBar
                   value={search}
                   onChange={(val) => {
                     setSearch(val);
                     setPage(1);
                   }}
-                  placeholder="Search all notices..."
+                  placeholder="Search all MCA notices..."
                 />
               </div>
-              <div className="col-sm-4 col-md-2">
+              <div className="col-sm-6 col-md-3 col-xl-2">
                 <select
                   className="form-select"
                   value={statusFilter}
@@ -254,7 +257,7 @@ export default function AdminDashboard() {
                   <option value="expired">Expired</option>
                 </select>
               </div>
-              <div className="col-sm-4 col-md-3">
+              <div className="col-sm-6 col-md-3 col-xl-2">
                 <CategoryFilter
                   value={categoryFilter}
                   onChange={(val) => {
@@ -263,7 +266,16 @@ export default function AdminDashboard() {
                   }}
                 />
               </div>
-              <div className="col-sm-4 col-md-2">
+              <div className="col-sm-6 col-md-3 col-xl-2">
+                <DepartmentFilter
+                  value={departmentFilter}
+                  onChange={(val) => {
+                    setDepartmentFilter(val);
+                    setPage(1);
+                  }}
+                />
+              </div>
+              <div className="col-sm-6 col-md-3 col-xl-2">
                 <select
                   className="form-select"
                   value={audienceFilter}

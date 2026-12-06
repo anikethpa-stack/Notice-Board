@@ -65,3 +65,13 @@ export async function toggleNoticePin(id, isPinned) {
   });
   return response.data;
 }
+
+export async function openProtectedAttachment(attachmentUrl) {
+  const normalizedUrl = attachmentUrl.startsWith('/api')
+    ? attachmentUrl.slice(4)
+    : attachmentUrl;
+  const response = await api.get(normalizedUrl, { responseType: 'blob' });
+  const blobUrl = URL.createObjectURL(response.data);
+  window.open(blobUrl, '_blank', 'noopener,noreferrer');
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+}

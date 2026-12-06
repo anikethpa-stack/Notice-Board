@@ -4,6 +4,29 @@ import NoticeList from '../components/NoticeList';
 import { extractErrorMessage } from '../services/api';
 import { fetchPublicNotices } from '../services/noticeService';
 
+const MCA_HIGHLIGHTS = [
+  {
+    icon: 'bi-mortarboard-fill',
+    title: '2-Year MCA Programme',
+    detail: 'Semester I–IV circulars, timetables & academic calendars',
+  },
+  {
+    icon: 'bi-briefcase-fill',
+    title: 'MCA Placement Cell',
+    detail: 'Campus drives, internship schedules & pre-placement talks',
+  },
+  {
+    icon: 'bi-journal-check',
+    title: 'Exam & Evaluation',
+    detail: 'CIE, SEE, lab internals & VTU/Autonomous exam updates',
+  },
+  {
+    icon: 'bi-cpu-fill',
+    title: 'Labs, XR & Research',
+    detail: 'Project reviews, workshops, seminars & Ph.D. notices',
+  },
+];
+
 export default function Home() {
   const [pinnedNotices, setPinnedNotices] = useState([]);
   const [recentNotices, setRecentNotices] = useState([]);
@@ -44,43 +67,77 @@ export default function Home() {
 
   return (
     <div>
-      {/* Hero & Introduction */}
-      <section className="hero-banner py-5">
+      {/* RVCE MCA Department Header (Matches rvce.edu.in/department/mca) */}
+      <section className="hero-banner pt-5 pb-4">
         <div className="container">
           <div className="row align-items-center gy-4">
-            <div className="col-lg-8">
-              <span className="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle mb-3 px-3 py-2">
-                <i className="bi bi-building-check me-1"></i>
-                Official Digital Campus Communication
-              </span>
-              <h1 className="display-6 fw-bold text-dark mb-3">
-                College Notice Board
+            <div className="col-lg-7">
+              <h1 className="h1 rvce-serif-heading text-uppercase mb-3">
+                Department of Master of Computer Applications
               </h1>
-              <p className="lead text-secondary mb-0">
-                A centralized digital notice board for students and faculty to
-                access verified academic announcements, examination schedules,
-                placement updates, workshops, and department circulars anytime.
+
+              <div className="mb-3">
+                <span className="rvce-orange-bar rounded-1">
+                  &#9656;&#9656;&#9656;&#9656;&#9656;
+                </span>
+              </div>
+
+              <div className="small text-muted mb-3">
+                <span>Home</span>
+                <span className="mx-2">/</span>
+                <span className="fw-medium text-dark">MCA Notice Board</span>
+                <span className="mx-2">&bull;</span>
+                <a
+                  href="https://rvce.edu.in/department/mca/main_department/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-decoration-none fw-medium"
+                  style={{ color: 'var(--rvce-blue)' }}
+                >
+                  Official Department Page
+                  <i className="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+
+              <p className="text-secondary mb-0">
+                Official digital notice board for RVCE MCA students and faculty
+                &mdash; access semester timetables, exam circulars, placement
+                updates, lab notices, and department announcements without
+                logging in.
               </p>
             </div>
-            <div className="col-lg-4 text-lg-end">
-              <div className="p-3 rounded-3 bg-light border d-inline-block text-start">
-                <div className="small text-muted fw-semibold mb-1">
-                  Quick Access
-                </div>
-                <div className="small text-dark">
-                  <i className="bi bi-check-circle-fill text-success me-2"></i>
-                  No login required for Students &amp; Teachers
-                </div>
-                <div className="small text-dark mt-1">
-                  <i className="bi bi-file-earmark-pdf-fill text-danger me-2"></i>
-                  Download official PDF circulars &amp; images
+
+            <div className="col-lg-5">
+              <div className="rvce-stats-pill p-4">
+                <div className="row text-center align-items-center">
+                  <div className="col-md-4 rvce-stats-divider">
+                    <div className="small text-light opacity-75 mb-1">
+                      Approved Intake
+                    </div>
+                    <div className="rvce-stats-value">120</div>
+                  </div>
+                  <div className="col-md-4 rvce-stats-divider">
+                    <div className="small text-light opacity-75 mb-1">
+                      Duration
+                    </div>
+                    <div className="rvce-stats-value">2 Years</div>
+                  </div>
+                  <div className="col-md-4">
+                    <div className="small text-light opacity-75 mb-1">
+                      Approval
+                    </div>
+                    <div className="rvce-stats-value">
+                      <i className="bi bi-patch-check-fill me-1"></i>
+                      NBA
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Portal Cards */}
-          <div className="row g-4 mt-3">
+          <div className="row g-4 mt-4">
             <div className="col-md-6">
               <div className="portal-card portal-card-student p-4 h-100 d-flex flex-column">
                 <div className="d-flex align-items-center gap-3 mb-3">
@@ -88,20 +145,20 @@ export default function Home() {
                     <i className="bi bi-mortarboard-fill"></i>
                   </div>
                   <div>
-                    <h2 className="h4 fw-bold mb-0">Student Portal</h2>
+                    <h2 className="h4 fw-bold mb-0">MCA Student Portal</h2>
                     <span className="small text-muted">
-                      Read-Only Public Access
+                      Semesters I–IV &bull; Read-Only Public Access
                     </span>
                   </div>
                 </div>
                 <p className="text-secondary mb-4 flex-grow-1">
-                  Browse examination timetables, placement drives, workshops,
-                  holidays, and department-specific announcements tailored for
-                  students.
+                  Browse MCA examination timetables, placement &amp; internship
+                  drives, lab schedules, workshops, and semester-wise
+                  department notices.
                 </p>
                 <div>
-                  <Link to="/student" className="btn btn-primary px-4">
-                    Open Student Portal
+                  <Link to="/student" className="btn btn-rvce-orange px-4">
+                    Open MCA Student Portal
                     <i className="bi bi-arrow-right ms-2"></i>
                   </Link>
                 </div>
@@ -115,24 +172,20 @@ export default function Home() {
                     <i className="bi bi-person-workspace"></i>
                   </div>
                   <div>
-                    <h2 className="h4 fw-bold mb-0">Teacher Portal</h2>
+                    <h2 className="h4 fw-bold mb-0">MCA Faculty Portal</h2>
                     <span className="small text-muted">
-                      Read-Only Faculty Access
+                      Department of MCA &bull; Read-Only Faculty Access
                     </span>
                   </div>
                 </div>
                 <p className="text-secondary mb-4 flex-grow-1">
-                  Access faculty circulars, academic meeting schedules,
-                  college-wide notifications, and department updates without
-                  logging in.
+                  Access MCA faculty circulars, BoS &amp; academic meeting
+                  notices, exam duty schedules, and RVCE institutional updates
+                  without logging in.
                 </p>
                 <div>
-                  <Link
-                    to="/teacher"
-                    className="btn px-4 text-white"
-                    style={{ backgroundColor: 'var(--cnb-teacher)' }}
-                  >
-                    Open Teacher Portal
+                  <Link to="/teacher" className="btn btn-rvce-blue px-4">
+                    Open MCA Faculty Portal
                     <i className="bi bi-arrow-right ms-2"></i>
                   </Link>
                 </div>
@@ -141,13 +194,37 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <div className="rvce-blue-accent-strip"></div>
+
+      {/* MCA Department Quick Highlights */}
+      <section className="container pt-4">
+        <div className="row g-3">
+          {MCA_HIGHLIGHTS.map((item) => (
+            <div className="col-sm-6 col-lg-3" key={item.title}>
+              <div className="mca-highlight-pill p-3 h-100">
+                <div className="fw-semibold small mb-1 text-dark">
+                  <i
+                    className={`bi ${item.icon} me-2`}
+                    style={{ color: 'var(--rvce-orange)' }}
+                  ></i>
+                  {item.title}
+                </div>
+                <div className="text-muted small">{item.detail}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Important / Pinned Announcements */}
       <section className="container pt-5">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h2 className="h4 fw-bold mb-0">
-            <i className="bi bi-pin-angle-fill text-warning me-2"></i>
-            Important &amp; Pinned Announcements
+            <i
+              className="bi bi-pin-angle-fill me-2"
+              style={{ color: 'var(--rvce-orange)' }}
+            ></i>
+            Important &amp; Pinned MCA Announcements
           </h2>
         </div>
 
@@ -155,7 +232,7 @@ export default function Home() {
           notices={pinnedNotices}
           loading={loading}
           error={error}
-          emptyMessage="No pinned announcements at the moment."
+          emptyMessage="No pinned MCA announcements at the moment."
         />
       </section>
 
@@ -163,15 +240,18 @@ export default function Home() {
       <section className="container pt-5 pb-3">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <h2 className="h4 fw-bold mb-0">
-            <i className="bi bi-clock-history text-primary me-2"></i>
-            Recently Published Notices
+            <i
+              className="bi bi-clock-history me-2"
+              style={{ color: 'var(--rvce-blue)' }}
+            ></i>
+            Recently Published MCA Notices
           </h2>
           <div className="d-flex gap-2">
-            <Link to="/student" className="btn btn-sm btn-outline-primary">
-              All Student Notices
+            <Link to="/student" className="btn btn-sm btn-outline-dark">
+              All MCA Student Notices
             </Link>
-            <Link to="/teacher" className="btn btn-sm btn-outline-success">
-              All Teacher Notices
+            <Link to="/teacher" className="btn btn-sm btn-outline-primary">
+              All MCA Faculty Notices
             </Link>
           </div>
         </div>
@@ -180,7 +260,7 @@ export default function Home() {
           notices={recentNotices}
           loading={loading}
           error={error}
-          emptyMessage="No recently published notices available yet."
+          emptyMessage="No recently published MCA notices available yet."
         />
       </section>
     </div>

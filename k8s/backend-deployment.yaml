@@ -8,6 +8,8 @@ metadata:
 
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
 
   selector:
     matchLabels:
@@ -35,7 +37,13 @@ spec:
               value: "production"
 
             - name: CLIENT_URL
-              value: "http://localhost:8080"
+              value: "http://localhost:30080"
+
+            - name: APP_TIMEZONE
+              value: "Asia/Kolkata"
+
+            - name: TZ
+              value: "Asia/Kolkata"
 
             - name: DB_HOST
               value: "mysql-service"
@@ -91,10 +99,25 @@ spec:
                   name: notice-board-secret
                   key: SEED_ADMIN_PASSWORD
 
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 30
+            periodSeconds: 20
+
           volumeMounts:
             - name: notice-uploads
               mountPath: /app/uploads
 
       volumes:
         - name: notice-uploads
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: uploads-pvc

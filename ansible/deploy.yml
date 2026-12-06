@@ -1,26 +1,52 @@
 ---
-- name: Deploy College Notice Board on Kubernetes
+- name: Deploy RVCE MCA Notice Board on Kubernetes
   hosts: local
   connection: local
 
   tasks:
+    - name: Check if root .env file exists for Secret creation
+      stat:
+        path: "{{ playbook_dir }}/../.env"
+      register: root_env_file
+
+    - name: Create or update Kubernetes Secret from root .env
+      shell: >
+        kubectl create secret generic notice-board-secret
+        --from-env-file="{{ playbook_dir }}/../.env"
+        --dry-run=client -o yaml | kubectl apply -f -
+      when: root_env_file.stat.exists
+
+    - name: Verify notice-board-secret exists when .env is absent
+      command: kubectl get secret notice-board-secret
+      when: not root_env_file.stat.exists
+      changed_when: false
+
+    - name: Create or update MySQL init script ConfigMap from schema.sql
+      shell: >
+        kubectl create configmap mysql-init-script
+        --from-file=01-schema.sql="{{ playbook_dir }}/../database/schema.sql"
+        --dry-run=client -o yaml | kubectl apply -f -
+
     - name: Apply MySQL Persistent Volume Claim
-      command: kubectl apply -f ../k8s/mysql-pvc.yaml
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/mysql-pvc.yaml"
+
+    - name: Apply Uploads Persistent Volume Claim
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/uploads-pvc.yaml"
 
     - name: Apply MySQL Deployment
-      command: kubectl apply -f ../k8s/mysql-deployment.yaml
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/mysql-deployment.yaml"
 
     - name: Apply MySQL Service
-      command: kubectl apply -f ../k8s/mysql-service.yaml
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/mysql-service.yaml"
 
     - name: Apply Backend Deployment
-      command: kubectl apply -f ../k8s/backend-deployment.yaml
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/backend-deployment.yaml"
 
     - name: Apply Backend Service
-      command: kubectl apply -f ../k8s/backend-service.yaml
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/backend-service.yaml"
 
     - name: Apply Frontend Deployment
-      command: kubectl apply -f ../k8s/frontend-deployment.yaml
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/frontend-deployment.yaml"
 
     - name: Apply Frontend Service
-      command: kubectl apply -f ../k8s/frontend-service.yaml
+      command: kubectl apply -f "{{ playbook_dir }}/../k8s/frontend-service.yaml"

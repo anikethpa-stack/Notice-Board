@@ -5,12 +5,12 @@ import { fetchStudentNotices } from '../services/noticeService';
 export default function StudentPortal() {
   return (
     <PublicNoticeBoard
-      title="Student Notice Portal"
-      subtitle="View student-targeted and college-wide announcements, filter by category or department, and download attachments."
-      badgeText="Student View — Read-Only"
+      title="RVCE MCA Student Notice Portal"
+      subtitle="Official notices for RVCE MCA students (Semesters I–IV): exam schedules, placement drives, lab circulars, and workshops."
+      badgeText="MCA Student View — Read-Only"
       headerClass="portal-header-student"
-      iconClass="bi-mortarboard-fill text-primary"
-      accentBtnClass="text-bg-primary"
+      iconClass="bi-mortarboard-fill text-danger"
+      accentBtnClass="text-bg-dark"
       fetcher={fetchStudentNotices}
     />
   );

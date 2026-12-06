@@ -6,8 +6,10 @@ metadata:
   name: mysql-deployment
 
 spec:
-  # Run one MySQL Pod
+  # Run one MySQL Pod; Recreate avoids InnoDB lock contention on ReadWriteOnce PVC
   replicas: 1
+  strategy:
+    type: Recreate
 
   # Identifies Pods managed by this Deployment
   selector:
@@ -40,6 +42,9 @@ spec:
 
             - name: MYSQL_DATABASE
               value: college_notice_board
+
+            - name: TZ
+              value: "Asia/Kolkata"
 
             - name: MYSQL_USER
               valueFrom:

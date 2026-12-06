@@ -4,6 +4,7 @@ import DepartmentFilter from './DepartmentFilter';
 import NoticeList from './NoticeList';
 import Pagination from './Pagination';
 import SearchBar from './SearchBar';
+import { GENERAL_MCA_SCOPES } from '../constants/noticeConstants';
 import { extractErrorMessage } from '../services/api';
 
 /**
@@ -160,9 +161,9 @@ export default function PublicNoticeBoard({
               </label>
             </div>
 
-            {department !== 'All' && department !== 'College-Wide' && (
+            {department !== 'All' && !GENERAL_MCA_SCOPES.includes(department) && (
               <span className={`badge ${accentBtnClass}`}>
-                Showing {department} + College-Wide notices
+                Showing {department} + General MCA notices
               </span>
             )}
           </div>

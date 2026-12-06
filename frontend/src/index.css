@@ -1,19 +1,28 @@
 :root {
-  --cnb-navy: #1e3a8a;
-  --cnb-navy-dark: #172554;
-  --cnb-student: #1d4ed8;
-  --cnb-student-soft: #eff6ff;
-  --cnb-teacher: #0f766e;
-  --cnb-teacher-soft: #f0fdfa;
+  /* Official RVCE MCA Page Theme (White, Burnt Orange, Dark Charcoal, RVCE Blue) */
+  --rvce-orange: #df531c;
+  --rvce-orange-dark: #c24312;
+  --rvce-orange-soft: #fff5f0;
+  --rvce-charcoal: #3f434a;
+  --rvce-charcoal-dark: #2c3036;
+  --rvce-blue: #0b6bb5;
+  --rvce-blue-dark: #085591;
+  --rvce-blue-soft: #eff6fc;
+
+  --cnb-student: var(--rvce-orange);
+  --cnb-student-soft: var(--rvce-orange-soft);
+  --cnb-teacher: var(--rvce-blue);
+  --cnb-teacher-soft: var(--rvce-blue-soft);
+
   --cnb-surface: #ffffff;
-  --cnb-bg: #f8fafc;
-  --cnb-border: #e2e8f0;
-  --cnb-muted: #64748b;
+  --cnb-bg: #f6f7f9;
+  --cnb-border: #e1e5eb;
+  --cnb-muted: #5f6672;
 }
 
 body {
   background-color: var(--cnb-bg);
-  color: #1e293b;
+  color: #2c3036;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, sans-serif;
   line-height: 1.6;
@@ -23,6 +32,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  border-left: 6px solid var(--rvce-orange);
 }
 
 .app-main {
@@ -32,31 +42,139 @@ body {
 .navbar-brand-title {
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--cnb-navy);
+  color: var(--rvce-charcoal-dark);
 }
 
+.rvce-serif-heading {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #3a3e45;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+/* White RVCE Department Header with Orange Accent & Angled Blue Footer Bar */
 .hero-banner {
+  position: relative;
   background-color: var(--cnb-surface);
   border-bottom: 1px solid var(--cnb-border);
+  overflow: hidden;
+}
+
+.rvce-orange-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background-color: var(--rvce-orange);
+  color: #ffffff;
+  padding: 2px 14px 2px 8px;
+  min-width: 140px;
+  height: 18px;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.rvce-stats-pill {
+  background-color: var(--rvce-charcoal);
+  color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(44, 48, 54, 0.16);
+}
+
+.rvce-stats-divider {
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.rvce-stats-value {
+  color: #f26229;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.rvce-blue-accent-strip {
+  height: 16px;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 62%,
+    var(--rvce-blue) 62.2%,
+    var(--rvce-blue) 100%
+  );
+  border-bottom: 1px solid var(--cnb-border);
+}
+
+@media (max-width: 767.98px) {
+  .rvce-stats-divider {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .rvce-blue-accent-strip {
+    background: var(--rvce-blue);
+    height: 8px;
+  }
+}
+
+.btn-rvce-orange {
+  background-color: var(--rvce-orange);
+  border-color: var(--rvce-orange);
+  color: #ffffff;
+}
+
+.btn-rvce-orange:hover,
+.btn-rvce-orange:focus {
+  background-color: var(--rvce-orange-dark);
+  border-color: var(--rvce-orange-dark);
+  color: #ffffff;
+}
+
+.btn-rvce-blue {
+  background-color: var(--rvce-blue);
+  border-color: var(--rvce-blue);
+  color: #ffffff;
+}
+
+.btn-rvce-blue:hover,
+.btn-rvce-blue:focus {
+  background-color: var(--rvce-blue-dark);
+  border-color: var(--rvce-blue-dark);
+  color: #ffffff;
+}
+
+.btn-rvce-charcoal {
+  background-color: var(--rvce-charcoal);
+  border-color: var(--rvce-charcoal);
+  color: #ffffff;
+}
+
+.btn-rvce-charcoal:hover,
+.btn-rvce-charcoal:focus {
+  background-color: var(--rvce-charcoal-dark);
+  border-color: var(--rvce-charcoal-dark);
+  color: #ffffff;
 }
 
 .portal-card {
   background-color: var(--cnb-surface);
   border: 1px solid var(--cnb-border);
   border-radius: 0.75rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .portal-card:hover {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 26px rgba(44, 48, 54, 0.08);
+  transform: translateY(-2px);
 }
 
 .portal-card-student {
-  border-top: 4px solid var(--cnb-student);
+  border-top: 4px solid var(--rvce-orange);
 }
 
 .portal-card-teacher {
-  border-top: 4px solid var(--cnb-teacher);
+  border-top: 4px solid var(--rvce-blue);
 }
 
 .portal-icon-box {
@@ -70,13 +188,22 @@ body {
 }
 
 .portal-icon-student {
-  background-color: var(--cnb-student-soft);
-  color: var(--cnb-student);
+  background-color: var(--rvce-orange-soft);
+  color: var(--rvce-orange);
+  border: 1px solid #fbd2c1;
 }
 
 .portal-icon-teacher {
-  background-color: var(--cnb-teacher-soft);
-  color: var(--cnb-teacher);
+  background-color: var(--rvce-blue-soft);
+  color: var(--rvce-blue);
+  border: 1px solid #c5dff5;
+}
+
+.mca-highlight-pill {
+  background-color: var(--cnb-surface);
+  border: 1px solid var(--cnb-border);
+  border-left: 3px solid var(--rvce-orange);
+  border-radius: 0.5rem;
 }
 
 .notice-card {
@@ -87,13 +214,13 @@ body {
 }
 
 .notice-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  border-color: #c6cdd7;
+  box-shadow: 0 4px 14px rgba(44, 48, 54, 0.06);
 }
 
 .notice-card-pinned {
-  border-left: 4px solid #d97706;
-  background-color: #fffdf7;
+  border-left: 4px solid var(--rvce-orange);
+  background-color: #fffaf7;
 }
 
 .notice-description-preview {
@@ -101,7 +228,7 @@ body {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  color: #475569;
+  color: #4b5563;
 }
 
 .notice-description-full {
@@ -111,13 +238,13 @@ body {
 }
 
 .portal-header-student {
-  background-color: var(--cnb-student-soft);
-  border-bottom: 1px solid #bfdbfe;
+  background-color: var(--rvce-orange-soft);
+  border-bottom: 3px solid var(--rvce-orange);
 }
 
 .portal-header-teacher {
-  background-color: var(--cnb-teacher-soft);
-  border-bottom: 1px solid #99f6e4;
+  background-color: var(--rvce-blue-soft);
+  border-bottom: 3px solid var(--rvce-blue);
 }
 
 .admin-sidebar {
@@ -134,12 +261,12 @@ body {
 }
 
 .admin-sidebar .nav-link:hover {
-  background-color: #f1f5f9;
-  color: var(--cnb-navy);
+  background-color: #f1f3f6;
+  color: var(--rvce-orange);
 }
 
 .admin-sidebar .nav-link.active {
-  background-color: var(--cnb-navy);
+  background-color: var(--rvce-orange);
   color: #ffffff;
 }
 
@@ -157,11 +284,20 @@ body {
 }
 
 .file-dropzone:hover {
-  border-color: var(--cnb-navy);
-  background-color: #f1f5f9;
+  border-color: var(--rvce-orange);
+  background-color: var(--rvce-orange-soft);
 }
 
 .site-footer {
-  background-color: var(--cnb-surface);
-  border-top: 1px solid var(--cnb-border);
+  background-color: var(--rvce-charcoal-dark);
+  color: #d1d5db;
+  border-top: 4px solid var(--rvce-orange);
+}
+
+.site-footer a {
+  color: #e5e7eb;
+}
+
+.site-footer a:hover {
+  color: #f98657;
 }

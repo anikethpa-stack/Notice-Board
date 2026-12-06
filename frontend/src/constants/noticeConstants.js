@@ -11,15 +11,20 @@ export const NOTICE_CATEGORIES = [
 export const NOTICE_AUDIENCES = ['Students', 'Teachers', 'Everyone'];
 
 export const NOTICE_DEPARTMENTS = [
+  'MCA (All Semesters)',
+  'MCA 1st Year (Sem I & II)',
+  'MCA 2nd Year (Sem III & IV)',
+  'MCA Placement & Internship Cell',
+  'MCA Exam & Academic Cell',
+  'MCA Labs & Project Wing',
+  'RVCE Institutional (College-Wide)',
+];
+
+export const GENERAL_MCA_SCOPES = [
+  'MCA (All Semesters)',
+  'RVCE Institutional (College-Wide)',
   'College-Wide',
-  'Computer Science (CSE)',
   'MCA',
-  'Information Technology (IT)',
-  'Electronics (ECE)',
-  'Electrical (EEE)',
-  'Mechanical (ME)',
-  'Civil (CE)',
-  'Business Administration (MBA)',
 ];
 
 export const CATEGORY_BADGE_MAP = {

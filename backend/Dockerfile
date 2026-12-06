@@ -40,7 +40,6 @@ EXPOSE 5000
 # This improves container security.
 USER node
 
-# Step 10: Define the command that starts the backend application.
-# This executes the "start" script from backend/package.json.
-CMD ["npm", "start"]
+# Step 10: Seed initial admin accounts (idempotent) and start the API server.
+CMD ["sh", "-c", "node scripts/seedAdmin.js || true; exec npm start"]
 

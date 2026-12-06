@@ -3,7 +3,7 @@ const path = require('path');
 const {
   NOTICE_CATEGORIES,
   NOTICE_AUDIENCES,
-  NOTICE_DEPARTMENTS,
+  ACCEPTED_NOTICE_DEPARTMENTS,
   NOTICE_STATUSES,
 } = require('../config/constants');
 const noticeModel = require('../models/noticeModel');
@@ -35,7 +35,9 @@ function formatNoticeResponse(notice) {
     ...notice,
     is_pinned: Boolean(notice.is_pinned),
     attachment_name: safeFilename,
-    attachment_url: safeFilename ? `/uploads/${safeFilename}` : null,
+    attachment_url: safeFilename
+      ? `/api/notices/${notice.notice_id}/attachment`
+      : null,
     download_url: safeFilename
       ? `/api/notices/${notice.notice_id}/attachment?download=1`
       : null,
@@ -49,7 +51,7 @@ function validateNoticePayload(body) {
   const description = String(body.description || '').trim();
   const category = String(body.category || '').trim();
   const audience = String(body.audience || 'Everyone').trim();
-  const department = String(body.department || 'College-Wide').trim();
+  const department = String(body.department || 'MCA (All Semesters)').trim();
   const publishDate = String(body.publish_date || '').trim();
   const expiryDate = String(body.expiry_date || '').trim();
   const status = String(body.status || 'draft').trim().toLowerCase();
@@ -71,8 +73,8 @@ function validateNoticePayload(body) {
     errors.push('Please select a valid target audience.');
   }
 
-  if (!NOTICE_DEPARTMENTS.includes(department)) {
-    errors.push('Please select a valid department.');
+  if (!ACCEPTED_NOTICE_DEPARTMENTS.includes(department)) {
+    errors.push('Please select a valid department or MCA track.');
   }
 
   if (!isValidIsoDate(publishDate)) {

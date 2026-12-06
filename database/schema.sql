@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS notices (
     'General announcements'
   ) NOT NULL,
   audience ENUM('Students', 'Teachers', 'Everyone') NOT NULL DEFAULT 'Everyone',
-  department VARCHAR(100) NOT NULL DEFAULT 'College-Wide',
+  department VARCHAR(100) NOT NULL DEFAULT 'MCA (All Semesters)',
   attachment_path VARCHAR(500) NULL DEFAULT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

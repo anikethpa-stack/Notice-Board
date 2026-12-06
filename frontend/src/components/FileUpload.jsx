@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { isImageFile, isPdfFile } from '../constants/noticeConstants';
-import { resolveBackendAssetUrl } from '../services/api';
+import { extractErrorMessage } from '../services/api';
+import { openProtectedAttachment } from '../services/noticeService';
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_MIME_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
@@ -15,6 +16,22 @@ export default function FileUpload({
 }) {
   const inputRef = useRef(null);
   const [validationError, setValidationError] = useState('');
+  const [openingAttachment, setOpeningAttachment] = useState(false);
+
+  async function handleViewExisting() {
+    if (!existingAttachmentUrl) return;
+    setOpeningAttachment(true);
+    setValidationError('');
+    try {
+      await openProtectedAttachment(existingAttachmentUrl);
+    } catch (err) {
+      setValidationError(
+        extractErrorMessage(err, 'Failed to open existing attachment.')
+      );
+    } finally {
+      setOpeningAttachment(false);
+    }
+  }
 
   function handleFileChange(event) {
     const file = event.target.files?.[0];
@@ -118,13 +135,14 @@ export default function FileUpload({
             ></i>
             <strong>Current Attachment:</strong>{' '}
             {existingAttachmentUrl ? (
-              <a
-                href={resolveBackendAssetUrl(existingAttachmentUrl)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                className="btn btn-link btn-sm p-0 align-baseline text-decoration-none"
+                onClick={handleViewExisting}
+                disabled={openingAttachment}
               >
-                {existingAttachmentName}
-              </a>
+                {openingAttachment ? 'Opening...' : existingAttachmentName}
+              </button>
             ) : (
               existingAttachmentName
             )}

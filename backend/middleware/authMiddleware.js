@@ -3,8 +3,7 @@ const adminModel = require('../models/adminModel');
 const { isTokenRevoked } = require('../services/tokenBlacklistService');
 
 /**
- * Extracts a Bearer token from the Authorization header or `?token=` query parameter
- * (useful only for direct browser attachment downloads when needed).
+ * Extracts a Bearer token from the Authorization header.
  */
 function extractToken(req) {
   const authHeader = req.headers.authorization;

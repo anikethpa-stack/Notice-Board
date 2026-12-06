@@ -109,10 +109,10 @@ export default function NoticeDetails() {
         </button>
         <div className="d-flex gap-2">
           <Link to="/student" className="btn btn-outline-primary btn-sm">
-            Student Portal
+            MCA Student Portal
           </Link>
-          <Link to="/teacher" className="btn btn-outline-success btn-sm">
-            Teacher Portal
+          <Link to="/teacher" className="btn btn-outline-danger btn-sm">
+            MCA Faculty Portal
           </Link>
         </div>
       </div>

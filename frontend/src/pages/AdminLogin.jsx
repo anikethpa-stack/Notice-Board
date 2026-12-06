@@ -52,14 +52,14 @@ export default function AdminLogin() {
                 style={{
                   width: '56px',
                   height: '56px',
-                  backgroundColor: 'var(--cnb-navy)',
+                  backgroundColor: 'var(--rvce-orange)',
                 }}
               >
                 <i className="bi bi-shield-lock-fill fs-4"></i>
               </div>
-              <h1 className="h3 fw-bold mb-1">Administrator Login</h1>
+              <h1 className="h3 fw-bold mb-1">RVCE MCA Admin Login</h1>
               <p className="text-muted small mb-0">
-                Authorized personnel only. Public registration is disabled.
+                Department of MCA authorized faculty &amp; coordinators only.
               </p>
             </div>
 
@@ -111,7 +111,7 @@ export default function AdminLogin() {
 
               <button
                 type="submit"
-                className="btn btn-primary w-100 py-2 fw-semibold"
+                className="btn btn-rvce-orange w-100 py-2 fw-semibold"
                 disabled={submitting}
               >
                 {submitting ? (
@@ -135,7 +135,7 @@ export default function AdminLogin() {
             <div className="text-center mt-4 pt-3 border-top">
               <Link to="/" className="text-decoration-none small text-muted">
                 <i className="bi bi-arrow-left me-1"></i>
-                Back to Public Notice Board
+                Back to RVCE MCA Notice Board
               </Link>
             </div>
           </div>

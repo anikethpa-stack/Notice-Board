@@ -3,7 +3,7 @@ import React from 'react';
 export default function SearchBar({
   value,
   onChange,
-  placeholder = 'Search notices by title, keyword, or department...',
+  placeholder = 'Search MCA notices by title, keyword, or semester...',
 }) {
   return (
     <div className="input-group">
