@@ -1,0 +1,18 @@
+# Exclude installed Node.js dependencies.
+# Docker will install dependencies during the image build.
+node_modules/
+
+# Exclude the generated production build.
+# Docker will generate a fresh build inside the image.
+dist/
+
+# Exclude environment files that may contain configuration or secrets.
+.env
+.env.*
+!.env.example
+
+# Exclude Git repository metadata.
+.git
+
+# Exclude npm debug logs.
+npm-debug.log*

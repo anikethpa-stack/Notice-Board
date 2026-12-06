@@ -1,0 +1,19 @@
+# Exclude installed Node.js dependencies.
+# Dependencies will be installed inside the Docker image.
+node_modules/
+
+# Exclude npm debug logs.
+npm-debug.log*
+
+# Exclude environment files containing passwords and secrets.
+.env
+.env.*
+!.env.example
+
+# Exclude uploaded attachments from the image.
+# These will be stored using a Docker volume.
+uploads/*
+!uploads/.gitkeep
+
+# Exclude Git repository metadata.
+.git

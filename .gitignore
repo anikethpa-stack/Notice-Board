@@ -1,25 +1,43 @@
-# Dependencies
-node_modules/
-frontend/node_modules/
-backend/node_modules/
-
-# Environment variables
+# Environment files and secrets
 .env
-.env.local
-backend/.env
-frontend/.env
-frontend/.env.local
+.env.*
+!.env.example
 
-# Build outputs
-frontend/dist/
-frontend/build/
+# Node dependencies
+node_modules/
 
-# Uploaded files (keep directory placeholder)
+# Build files
+dist/
+build/
+
+# Uploaded files
 backend/uploads/*
 !backend/uploads/.gitkeep
 
-# Logs and OS files
+# Logs
 *.log
 npm-debug.log*
+
+# IDE and OS
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Database files
+*.sql.gz
+*.db
+
+# Kubernetes secret files
+*-secret.yaml
+secret.yaml
+
+# Ansible sensitive files
+vault-password-file
+EOF

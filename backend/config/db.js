@@ -10,6 +10,10 @@ const pool = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || 'college_notice_board',
+  // Allow RSA public-key retrieval for local Docker networking.
+  // For production, prefer TLS or a trusted server public key.
+  allowPublicKeyRetrieval: true,
+
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

@@ -1,0 +1,84 @@
+# MySQL Deployment for College Notice Board
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mysql-deployment
+
+spec:
+  # Run one MySQL Pod
+  replicas: 1
+
+  # Identifies Pods managed by this Deployment
+  selector:
+    matchLabels:
+      app: mysql
+
+  # Pod template
+  template:
+    metadata:
+      labels:
+        app: mysql
+
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          imagePullPolicy: IfNotPresent
+
+          # MySQL container port
+          ports:
+            - containerPort: 3306
+
+          # Environment variables for MySQL
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: MYSQL_ROOT_PASSWORD
+
+            - name: MYSQL_DATABASE
+              value: college_notice_board
+
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: MYSQL_USER
+
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: MYSQL_PASSWORD
+
+          # Mount persistent storage and initialization script
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql
+
+            - name: mysql-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+
+          # Checks whether MySQL is ready to accept connections
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - mysqladmin ping -h 127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD" --silent
+            initialDelaySeconds: 20
+            periodSeconds: 10
+
+      # Volumes used by the MySQL container
+      volumes:
+        - name: mysql-storage
+          persistentVolumeClaim:
+            claimName: mysql-pvc
+
+        - name: mysql-init
+          configMap:
+            name: mysql-init-script
+

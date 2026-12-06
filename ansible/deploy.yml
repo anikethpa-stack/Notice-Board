@@ -1,0 +1,26 @@
+---
+- name: Deploy College Notice Board on Kubernetes
+  hosts: local
+  connection: local
+
+  tasks:
+    - name: Apply MySQL Persistent Volume Claim
+      command: kubectl apply -f ../k8s/mysql-pvc.yaml
+
+    - name: Apply MySQL Deployment
+      command: kubectl apply -f ../k8s/mysql-deployment.yaml
+
+    - name: Apply MySQL Service
+      command: kubectl apply -f ../k8s/mysql-service.yaml
+
+    - name: Apply Backend Deployment
+      command: kubectl apply -f ../k8s/backend-deployment.yaml
+
+    - name: Apply Backend Service
+      command: kubectl apply -f ../k8s/backend-service.yaml
+
+    - name: Apply Frontend Deployment
+      command: kubectl apply -f ../k8s/frontend-deployment.yaml
+
+    - name: Apply Frontend Service
+      command: kubectl apply -f ../k8s/frontend-service.yaml

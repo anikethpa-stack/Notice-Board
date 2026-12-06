@@ -1,0 +1,100 @@
+
+# Backend Deployment for College Notice Board
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: backend
+          image: notice-board-backend:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: PORT
+              value: "5000"
+
+            - name: NODE_ENV
+              value: "production"
+
+            - name: CLIENT_URL
+              value: "http://localhost:8080"
+
+            - name: DB_HOST
+              value: "mysql-service"
+
+            - name: DB_PORT
+              value: "3306"
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: DB_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: DB_PASSWORD
+
+            - name: DB_NAME
+              value: "college_notice_board"
+
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: JWT_SECRET
+
+            - name: JWT_EXPIRES_IN
+              value: "8h"
+
+            - name: UPLOAD_DIR
+              value: "uploads"
+
+            - name: MAX_FILE_SIZE_MB
+              value: "5"
+
+            - name: SEED_ADMIN_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: SEED_ADMIN_USERNAME
+
+            - name: SEED_ADMIN_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: SEED_ADMIN_EMAIL
+
+            - name: SEED_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: notice-board-secret
+                  key: SEED_ADMIN_PASSWORD
+
+          volumeMounts:
+            - name: notice-uploads
+              mountPath: /app/uploads
+
+      volumes:
+        - name: notice-uploads
+          emptyDir: {}
